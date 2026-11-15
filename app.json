@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "DILITOR",
+    "slug": "dilitor",
+    "version": "1.0.0",
+    "scheme": "dilitor",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.dilitor.app",
+      "infoPlist": {
+        "UIBackgroundModes": []
+      }
+    },
+    "android": {
+      "package": "com.dilitor.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#09090b",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow DILITOR to access your photos so you can swipe and clean up your gallery.",
+          "savePhotosPermission": "Allow DILITOR to move unwanted photos and videos to Recently Deleted.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      "expo-image",
+      "expo-video"
+    ]
+  }
+}
