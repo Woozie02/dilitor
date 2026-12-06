@@ -56,4 +56,5 @@ eas.json
 dilitor-antigravity-handoff/
 *.md
 **/*.md
+!README.md
 .kilo/
