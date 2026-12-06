@@ -11,6 +11,14 @@ Camera rolls fill up quickly with duplicates, blurry shots, and old screenshots.
 - **Flexible Filtering:** Filter your library by **Year**, **Month**, and **Media Type** (Photos, Videos, or All Media).
 - **Choose by Gallery:** Pick an exact starting photo from an iOS-style gallery grid with a fast-scroll month/year scrubber.
 
+## Screenshots
+
+| Swipe Deck | Filter Library | Gallery Scrubber |
+| :---: | :---: | :---: |
+| ![Swipe Deck](docs/screenshots/deck.png) | ![Filter Library](docs/screenshots/filter.png) | ![Gallery Scrubber](docs/screenshots/gallery.png) |
+
+> *Drop your device screenshots into `docs/screenshots/` (`deck.png`, `filter.png`, `gallery.png`) to display them here.*
+
 ## Tech Stack
 
 - **Framework:** [Expo](https://expo.dev/) (`~58.0.25`) & [React Native](https://reactnative.dev/) (`0.88.1`)
