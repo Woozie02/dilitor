@@ -1,4 +1,5 @@
 export type MediaItemType = 'photo' | 'video';
+export type MediaTypeFilter = 'all' | 'photo' | 'video';
 
 export interface MediaItem {
   id: string;
@@ -46,6 +47,9 @@ export interface PaginatedAssets {
 export interface TimeframeFilter {
   id: string;
   label: string;
+  year?: number | null;
+  month?: number | null; // 0-11
+  mediaType?: MediaTypeFilter;
   createdAfter?: number;  // timestamp in ms
   createdBefore?: number; // timestamp in ms
 }

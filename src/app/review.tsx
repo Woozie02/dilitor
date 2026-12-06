@@ -6,7 +6,6 @@ import {
   FlatList,
   Pressable,
   Dimensions,
-  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -14,7 +13,7 @@ import { Image } from 'expo-image';
 import { ArrowLeft, Trash2, Check, Info, Play } from 'lucide-react-native';
 import { useMediaStore } from '../store/useMediaStore';
 import { MediaItem } from '../types/media';
-import { palette, radius } from '../constants/theme';
+import { palette, typography } from '../constants/theme';
 import { IconButton, PrimaryButton } from '../components/primitives';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -197,12 +196,14 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   headerTitle: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 20,
     fontWeight: '700',
     letterSpacing: -0.4,
   },
   headerSubtitle: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 12,
   },
@@ -214,6 +215,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   safetyText: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     flex: 1,
     fontSize: 12,
@@ -227,7 +229,7 @@ const styles = StyleSheet.create({
     height: ITEM_SIZE * 1.25,
     marginRight: SPACING,
     marginBottom: SPACING,
-    backgroundColor: palette.white,
+    backgroundColor: palette.surface,
     borderColor: palette.red,
     borderRadius: 10,
     borderWidth: 1.5,
@@ -242,7 +244,7 @@ const styles = StyleSheet.create({
   },
   dimmer: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(250, 250, 248, 0.45)',
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
   },
   selectionBadge: {
     position: 'absolute',
@@ -260,8 +262,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
   },
   unselectedBadge: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderColor: 'rgba(36, 37, 31, 0.35)',
+    backgroundColor: 'rgba(26, 27, 32, 0.9)',
+    borderColor: 'rgba(255, 255, 255, 0.35)',
     borderWidth: 1,
   },
   videoBadge: {
@@ -271,12 +273,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: 'rgba(25, 26, 24, 0.7)',
+    backgroundColor: 'rgba(20, 22, 26, 0.8)',
     borderRadius: 999,
     paddingHorizontal: 6,
     paddingVertical: 3,
   },
   videoDuration: {
+    fontFamily: typography.fontFamily,
     color: palette.white,
     fontSize: 9,
     fontWeight: '600',
@@ -285,9 +288,10 @@ const styles = StyleSheet.create({
   tileFooter: {
     paddingHorizontal: 6,
     paddingVertical: 4,
-    backgroundColor: palette.white,
+    backgroundColor: palette.surface,
   },
   tileName: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 10,
     fontWeight: '600',
@@ -307,18 +311,20 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: palette.greenSoft,
+    backgroundColor: palette.limeSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
   noItemsTitle: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 18,
     fontWeight: '700',
     marginBottom: 4,
   },
   noItemsText: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 13,
   },

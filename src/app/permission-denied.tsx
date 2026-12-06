@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { ArrowLeft, ExternalLink } from 'lucide-react-native';
 import { usePermissions } from '../hooks/usePermissions';
 import { Brand, PrimaryButton } from '../components/primitives';
-import { palette, radius } from '../constants/theme';
+import { palette, radius, typography } from '../constants/theme';
 
 export default function PermissionDeniedScreen() {
   const { openSettings, checkStatus } = usePermissions();
@@ -100,8 +100,8 @@ const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: 'center',
-    backgroundColor: palette.white,
-    borderColor: palette.border,
+    backgroundColor: '#1A1B20',
+    borderColor: '#2A2D35',
     borderRadius: 12,
     borderWidth: 1,
     height: 40,
@@ -109,18 +109,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   eyebrow: {
-    color: palette.secondary,
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
     marginBottom: 8,
   },
   title: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 30,
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: -0.8,
   },
   subtitle: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 14,
     lineHeight: 20,
@@ -128,7 +133,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   stepsCard: {
-    backgroundColor: palette.white,
+    backgroundColor: palette.surface,
     borderColor: palette.border,
     borderRadius: radius.panel,
     borderWidth: 1,
@@ -138,6 +143,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   stepsHeading: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 12,
     fontWeight: '600',
@@ -152,13 +158,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   stepNumber: {
-    color: palette.muted,
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
     fontSize: 13,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
     width: 18,
   },
   stepBody: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 13,
     flex: 1,
@@ -170,7 +178,8 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   refreshText: {
-    color: palette.text,
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
     fontSize: 13,
     fontWeight: '600',
   },

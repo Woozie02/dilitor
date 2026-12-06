@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { ArrowLeft, ArrowRight, Shield, X, Image as ImageIcon } from 'lucide-react-native';
 import { usePermissions } from '../hooks/usePermissions';
 import { Brand, PrimaryButton } from '../components/primitives';
-import { palette, radius } from '../constants/theme';
+import { palette, typography } from '../constants/theme';
 
 export default function OnboardingScreen() {
   const { requestPermission } = usePermissions();
@@ -100,8 +100,8 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     alignItems: 'center',
-    backgroundColor: palette.white,
-    borderColor: palette.border,
+    backgroundColor: '#1A1B20',
+    borderColor: '#2A2D35',
     borderRadius: 12,
     borderWidth: 1,
     height: 40,
@@ -109,19 +109,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   eyebrow: {
-    color: palette.secondary,
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
     marginBottom: 8,
   },
   title: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 34,
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: -1,
     lineHeight: 38,
   },
   subtitle: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 14,
     lineHeight: 20,
@@ -144,11 +149,13 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   featureTitle: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 14,
     fontWeight: '600',
   },
   featureBody: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 12,
     lineHeight: 17,

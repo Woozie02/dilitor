@@ -1,5 +1,5 @@
 import * as MediaLibrary from 'expo-media-library/legacy';
-import { MediaItem, PaginatedAssets, Result, PermissionState, TimeframeFilter } from '../types/media';
+import { MediaItem, PaginatedAssets, Result, PermissionState, TimeframeFilter, MediaTypeFilter } from '../types/media';
 import { PAGE_SIZE, BATCH_DELETE_CHUNK_SIZE } from '../constants/config';
 
 /**
@@ -61,10 +61,17 @@ export async function fetchMediaPage(
       };
     }
 
+    let mediaTypeOption = [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video];
+    if (timeframe?.mediaType === 'photo') {
+      mediaTypeOption = [MediaLibrary.MediaType.photo];
+    } else if (timeframe?.mediaType === 'video') {
+      mediaTypeOption = [MediaLibrary.MediaType.video];
+    }
+
     const queryOptions: MediaLibrary.AssetsOptions = {
       first: pageSize,
       after: after || undefined,
-      mediaType: [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video],
+      mediaType: mediaTypeOption,
       sortBy: [MediaLibrary.SortBy.creationTime],
     };
 
@@ -115,14 +122,22 @@ export async function fetchMediaPage(
  * Fetches lightweight gallery thumbnails for the "Choose Starting Picture" picker.
  */
 export async function fetchGalleryThumbnails(
-  pageSize: number = 60,
-  after?: string
+  pageSize: number = 80,
+  after?: string,
+  mediaTypeFilter?: MediaTypeFilter
 ): Promise<Result<PaginatedAssets>> {
   try {
+    let mediaTypeOption = [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video];
+    if (mediaTypeFilter === 'photo') {
+      mediaTypeOption = [MediaLibrary.MediaType.photo];
+    } else if (mediaTypeFilter === 'video') {
+      mediaTypeOption = [MediaLibrary.MediaType.video];
+    }
+
     const pagedResult = await MediaLibrary.getAssetsAsync({
       first: pageSize,
       after: after || undefined,
-      mediaType: [MediaLibrary.MediaType.photo, MediaLibrary.MediaType.video],
+      mediaType: mediaTypeOption,
       sortBy: [MediaLibrary.SortBy.creationTime],
     });
 

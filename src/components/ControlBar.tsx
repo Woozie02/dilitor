@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { Check, RotateCcw, X } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
-import { palette, radius } from '../constants/theme';
+import { palette, typography } from '../constants/theme';
 import { LiquidPressable } from './LiquidPressable';
 
 interface ControlBarProps {
@@ -22,12 +22,12 @@ export const ControlBar: React.FC<ControlBarProps> = ({
 }) => {
   return (
     <View style={styles.dock}>
-      {/* Keep Action (Left) - Forest Green with Liquid Emerald Ripple */}
+      {/* Keep Action (Left) - Bright Fluorescent Lime with Black Text */}
       <LiquidPressable
         onPress={onKeep}
         disabled={disabled}
         accessibilityLabel="Keep photo"
-        liquidColor="rgba(255, 255, 255, 0.25)"
+        liquidColor="rgba(0, 0, 0, 0.2)"
         hapticStyle={Haptics.ImpactFeedbackStyle.Medium}
         style={[
           styles.action,
@@ -35,16 +35,16 @@ export const ControlBar: React.FC<ControlBarProps> = ({
           disabled && styles.actionDisabled,
         ]}
       >
-        <Check size={18} color={palette.white} />
+        <Check size={20} color={palette.black} strokeWidth={2.6} />
         <Text style={styles.keepLabel}>Keep</Text>
       </LiquidPressable>
 
-      {/* Undo Action (Center) - Wobbly water bounce */}
+      {/* Undo Action (Center) - Dark button with column layout */}
       <LiquidPressable
         onPress={onUndo}
         disabled={!canUndo || disabled}
         accessibilityLabel="Undo last decision"
-        liquidColor="rgba(36, 37, 31, 0.08)"
+        liquidColor="rgba(255, 255, 255, 0.08)"
         hapticStyle={Haptics.ImpactFeedbackStyle.Light}
         style={[
           styles.undoAction,
@@ -53,7 +53,7 @@ export const ControlBar: React.FC<ControlBarProps> = ({
       >
         <RotateCcw
           size={18}
-          color={canUndo && !disabled ? palette.text : palette.muted}
+          color={canUndo && !disabled ? palette.secondary : palette.muted}
         />
         <Text
           style={[
@@ -65,12 +65,12 @@ export const ControlBar: React.FC<ControlBarProps> = ({
         </Text>
       </LiquidPressable>
 
-      {/* Delete Action (Right) - Soft Red with Liquid Crimson Ripple */}
+      {/* Delete Action (Right) - Dark button with White Text & X */}
       <LiquidPressable
         onPress={onDelete}
         disabled={disabled}
         accessibilityLabel="Stage photo for deletion"
-        liquidColor="rgba(181, 83, 75, 0.2)"
+        liquidColor="rgba(255, 255, 255, 0.12)"
         hapticStyle={Haptics.ImpactFeedbackStyle.Medium}
         style={[
           styles.action,
@@ -78,7 +78,7 @@ export const ControlBar: React.FC<ControlBarProps> = ({
           disabled && styles.actionDisabled,
         ]}
       >
-        <X size={19} color={palette.red} />
+        <X size={20} color={palette.white} strokeWidth={2.4} />
         <Text style={styles.deleteLabel}>Delete</Text>
       </LiquidPressable>
     </View>
@@ -89,53 +89,60 @@ const styles = StyleSheet.create({
   dock: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 9,
+    gap: 10,
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingVertical: 10,
   },
   action: {
     alignItems: 'center',
-    borderRadius: radius.panel,
+    borderRadius: 16,
     flex: 1,
     flexDirection: 'row',
-    gap: 7,
-    height: 52,
+    gap: 8,
+    height: 56,
     justifyContent: 'center',
   },
   keepAction: {
-    backgroundColor: palette.green,
+    backgroundColor: palette.lime,
   },
   deleteAction: {
-    backgroundColor: palette.redSoft,
+    backgroundColor: '#1B1D22',
+    borderColor: '#2A2D34',
+    borderWidth: 1,
   },
   keepLabel: {
-    color: palette.white,
-    fontSize: 14,
+    fontFamily: typography.fontFamily,
+    color: palette.black,
+    fontSize: 16,
     fontWeight: '700',
+    letterSpacing: -0.2,
   },
   deleteLabel: {
-    color: palette.red,
-    fontSize: 14,
+    fontFamily: typography.fontFamily,
+    color: palette.white,
+    fontSize: 16,
     fontWeight: '700',
+    letterSpacing: -0.2,
   },
   undoAction: {
     alignItems: 'center',
-    backgroundColor: palette.white,
-    borderColor: palette.border,
-    borderRadius: radius.panel,
+    backgroundColor: '#1B1D22',
+    borderColor: '#2A2D34',
+    borderRadius: 16,
     borderWidth: 1,
-    height: 52,
+    height: 56,
     justifyContent: 'center',
     width: 64,
+    gap: 2,
   },
   undoDisabled: {
-    opacity: 0.5,
+    opacity: 0.4,
   },
   undoLabel: {
-    color: palette.text,
-    fontSize: 10,
+    fontFamily: typography.fontFamily,
+    color: palette.secondary,
+    fontSize: 11,
     fontWeight: '600',
-    marginTop: 2,
   },
   undoLabelDisabled: {
     color: palette.muted,

@@ -2,13 +2,13 @@ import React from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import { Aperture, Trash2 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
-import { palette, radius } from '../constants/theme';
+import { palette, radius, typography } from '../constants/theme';
 import { LiquidPressable } from './LiquidPressable';
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <View style={styles.brandRow} accessibilityLabel="DILITOR gallery cleaner">
-      <Aperture size={18} color={palette.green} />
+      <Aperture size={19} color={palette.lime} />
       <Text style={[styles.brandName, compact && styles.brandNameCompact]}>DILITOR</Text>
     </View>
   );
@@ -19,11 +19,11 @@ export function TrashPill({ count, onPress }: { count: number; onPress: () => vo
     <LiquidPressable
       accessibilityLabel={`Review ${count} items staged for deletion`}
       onPress={onPress}
-      liquidColor="rgba(181, 83, 75, 0.15)"
+      liquidColor="rgba(210, 248, 39, 0.15)"
       hapticStyle={Haptics.ImpactFeedbackStyle.Light}
       style={styles.trashPill}
     >
-      <Trash2 size={15} color={palette.red} />
+      <Trash2 size={15} color={palette.lime} />
       <Text style={styles.trashCount}>{count}</Text>
       <Text style={styles.trashLabel}>Review</Text>
     </LiquidPressable>
@@ -45,7 +45,7 @@ export function IconButton({
     <LiquidPressable
       accessibilityLabel={label}
       onPress={onPress}
-      liquidColor="rgba(36, 37, 31, 0.08)"
+      liquidColor="rgba(255, 255, 255, 0.1)"
       hapticStyle={Haptics.ImpactFeedbackStyle.Light}
       style={[styles.iconButton, style]}
     >
@@ -74,10 +74,10 @@ export function PrimaryButton({
   const buttonTone = toneStyles[tone];
   const liquidColor =
     tone === 'red'
-      ? 'rgba(181, 83, 75, 0.3)'
+      ? 'rgba(239, 68, 68, 0.3)'
       : tone === 'green'
-      ? 'rgba(255, 255, 255, 0.25)'
-      : 'rgba(36, 37, 31, 0.1)';
+      ? 'rgba(0, 0, 0, 0.2)'
+      : 'rgba(255, 255, 255, 0.15)';
 
   return (
     <LiquidPressable
@@ -100,56 +100,86 @@ export function PrimaryButton({
 }
 
 const stylesForTone = StyleSheet.create({
-  green: { backgroundColor: palette.green },
-  red: { backgroundColor: palette.redSoft },
-  neutral: { backgroundColor: palette.white, borderColor: palette.border, borderWidth: 1 },
-  blue: { backgroundColor: '#EDF1F3' },
+  green: { backgroundColor: palette.lime },
+  red: { backgroundColor: palette.redSoft, borderColor: palette.red, borderWidth: 1 },
+  neutral: { backgroundColor: palette.surface, borderColor: palette.border, borderWidth: 1 },
+  blue: { backgroundColor: '#1E293B', borderColor: palette.blue, borderWidth: 1 },
 });
 
 const toneStyles = {
-  green: { button: stylesForTone.green, text: { color: palette.white } },
+  green: { button: stylesForTone.green, text: { color: palette.black } },
   red: { button: stylesForTone.red, text: { color: palette.red } },
   neutral: { button: stylesForTone.neutral, text: { color: palette.text } },
   blue: { button: stylesForTone.blue, text: { color: palette.blue } },
 };
 
 const styles = StyleSheet.create({
-  brandRow: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  brandName: { color: palette.text, fontSize: 15, fontWeight: '700', letterSpacing: 0.8 },
-  brandNameCompact: { fontSize: 14 },
+  brandRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  brandName: {
+    fontFamily: typography.fontFamily,
+    color: palette.white,
+    fontSize: 16,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+  },
+  brandNameCompact: {
+    fontSize: 14,
+  },
   iconButton: {
     alignItems: 'center',
-    backgroundColor: palette.white,
-    borderColor: palette.border,
-    borderRadius: 12,
+    backgroundColor: '#1A1B20',
+    borderColor: '#2A2D35',
+    borderRadius: 20,
     borderWidth: 1,
-    height: 44,
+    height: 40,
     justifyContent: 'center',
-    width: 44,
+    width: 40,
   },
   trashPill: {
     alignItems: 'center',
-    backgroundColor: palette.white,
-    borderColor: palette.border,
+    backgroundColor: '#1A1B20',
+    borderColor: '#2A2D35',
     borderRadius: radius.pill,
     borderWidth: 1,
     flexDirection: 'row',
-    gap: 7,
+    gap: 6,
     height: 40,
     justifyContent: 'center',
     paddingHorizontal: 13,
   },
-  trashCount: { color: palette.text, fontSize: 13, fontVariant: ['tabular-nums'], fontWeight: '700' },
-  trashLabel: { color: palette.secondary, fontSize: 11, fontWeight: '600' },
+  trashCount: {
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '700',
+  },
+  trashLabel: {
+    fontFamily: typography.fontFamily,
+    color: palette.white,
+    fontSize: 12,
+    fontWeight: '600',
+  },
   primaryButton: {
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: radius.panel,
     flexDirection: 'row',
     gap: 9,
-    height: 52,
+    height: 54,
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
-  primaryButtonText: { fontSize: 15, fontWeight: '700', letterSpacing: 0 },
-  disabledButton: { opacity: 0.45 },
+  primaryButtonText: {
+    fontFamily: typography.fontFamily,
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.2,
+  },
+  disabledButton: {
+    opacity: 0.45,
+  },
 });

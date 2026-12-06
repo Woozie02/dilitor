@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { Check, ArrowRight } from 'lucide-react-native';
 import { useMediaStore } from '../store/useMediaStore';
 import { Brand, PrimaryButton } from '../components/primitives';
-import { palette, radius } from '../constants/theme';
+import { palette, radius, typography } from '../constants/theme';
 
 export default function EmptyScreen() {
   const { keepIds, trashQueue } = useMediaStore();
@@ -92,24 +92,29 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: palette.greenSoft,
+    backgroundColor: palette.lime,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
   },
   eyebrow: {
-    color: palette.secondary,
+    fontFamily: typography.fontFamily,
+    color: palette.lime,
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
     marginBottom: 6,
   },
   title: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 30,
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: -0.8,
   },
   subtitle: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 14,
     lineHeight: 20,
@@ -118,7 +123,7 @@ const styles = StyleSheet.create({
   statsCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: palette.white,
+    backgroundColor: palette.surface,
     borderColor: palette.border,
     borderRadius: radius.panel,
     borderWidth: 1,
@@ -131,12 +136,14 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   metricValue: {
+    fontFamily: typography.fontFamily,
     color: palette.text,
     fontSize: 26,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
   metricLabel: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 12,
   },
@@ -154,6 +161,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   secondaryText: {
+    fontFamily: typography.fontFamily,
     color: palette.secondary,
     fontSize: 13,
     fontWeight: '600',

@@ -45,6 +45,7 @@ export const MediaRenderer: React.FC<MediaRendererProps> = ({
   const toggleMute = () => {
     if (player) {
       const nextMuted = !player.muted;
+      // eslint-disable-next-line react-hooks/immutability
       player.muted = nextMuted;
       setIsMuted(nextMuted);
     }
